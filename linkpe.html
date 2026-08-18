@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Primary Meta Tags -->
+  <title>TrustX | UPI LINK Generator</title>
+  <meta name="title" content="TrustX | UPI LINK Generator">
+  <meta name="description" content="TrustX | Instant UPI Payment Link Generator">
+  <link rel="fluid-icon" href="img/linkpe.png" title="TrustX" />
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TrustX | UPI LINK Generator">
+  <meta property="og:description" content="TrustX | Instant UPI Payment Link Generator">
+  <meta property="og:image" content="img/linkpe.png">
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="TrustX | UPI LINK Generator">
+  <meta property="twitter:description" content="TrustX | Instant UPI Payment Link Generator">
+  <meta property="twitter:image" content="img/linkpe.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+  <!-- Floating Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="" class="navbar-brand" id="navbar-brand-link">
+        <img src="img/logo.png" alt="TrustX Logo">
+        <span class="navbar-logo-text">TrustX</span>
+      </a>
+      <span class="navbar-badge">⚡ Free Tool</span>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">UPI Link Generator</div>
+      <h1>Generate <span class="gradient-text">Payment Links</span><br>in Seconds</h1>
+      <p>Create a shareable UPI payment link instantly. No app needed — just fill the form and share!</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-pill"><span class="stat-icon">🔗</span><span><span class="stat-val">Instant</span> Link</span></div>
+      <div class="stat-pill"><span class="stat-icon">📤</span><span>Share via <span class="stat-val">WhatsApp</span></span></div>
+      <div class="stat-pill"><span class="stat-icon">🆓</span><span><span class="stat-val">100%</span> Free</span></div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="main-card" id="main-card">
+      <div class="card-header">
+        <div class="card-logo">
+          <img src="img/logo.png" alt="TrustX">
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <!-- UPI Apps Strip -->
+        <div class="upi-strip">
+          <span class="upi-strip-label">Works with</span>
+          <img src="img/upi.png" alt="UPI Apps" />
+        </div>
+
+        <!-- ─── RESULT SECTION (hidden by default) ─── -->
+        <div id="linkpediv" style="display:none;">
+
+          <div style="text-align:center; margin-bottom:20px;">
+            <div style="font-size:2.5rem; margin-bottom:8px;">🎉</div>
+            <h3 style="font-size:1.1rem; font-weight:700; color:#A78BFA; margin-bottom:4px;">Your TrustX Link is Ready!</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">Copy and share this link with anyone to receive UPI payments</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"><span class="label-icon">🔗</span> Your Payment Link</label>
+            <div class="url-output-box">
+              <textarea class="text-box" rows="3" id="linkpeURL" readonly></textarea>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button onclick="copyUpiUrl()" class="btn btn-success" id="btn-copy">
+              📋 Copy Link
+            </button>
+            <a id="whatsapp" class="btn btn-whatsapp" target="_blank">
+              💬 Share on WhatsApp
+            </a>
+          </div>
+
+          <div class="divider">or</div>
+
+          <button onclick="resetForm()" class="btn btn-secondary" style="width:100%;">
+            ← Generate New Link
+          </button>
+
+          <!-- Feature Chips -->
+          <div class="feature-chips">
+            <span class="chip chip-purple">🛡️ Encrypted</span>
+            <span class="chip chip-cyan">⚡ Instant</span>
+            <span class="chip chip-green">✅ Verified</span>
+            <span class="chip chip-amber">🏦 Bank Safe</span>
+          </div>
+
+        </div>
+
+        <!-- ─── FORM SECTION ─── -->
+        <form id="linkpeform" onsubmit="generateLink(event)">
+
+          <div class="form-group">
+            <label class="form-label" for="input-name"><span class="label-icon">👤</span> Your Name</label>
+            <input type="text" id="input-name" name="pn" class="text-box" placeholder="e.g. Rahul Sharma (optional)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-upi"><span class="label-icon">📲</span> UPI ID <span style="color:#EF4444">*</span></label>
+            <input type="text" id="input-upi" name="pa" class="text-box" placeholder="e.g. rahul@upi or 9876543210@paytm" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-amount"><span class="label-icon">💰</span> Amount (Optional)</label>
+            <input type="number" id="input-amount" name="am" class="text-box" placeholder="₹ Enter amount in INR" min="1" step="0.01">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="generate-btn">
+            ⚡ Generate TrustX Payment Link
+          </button>
+
+        </form>
+
+        <!-- Feature Chips (shown on form) -->
+        <div class="feature-chips" id="form-chips">
+          <span class="chip chip-purple">🔐 Private</span>
+          <span class="chip chip-cyan">📤 Shareable</span>
+          <span class="chip chip-pink">🎯 No Signup</span>
+          <span class="chip chip-amber">🆓 Free</span>
+          <span class="chip chip-green">⚡ Instant</span>
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+        <div class="footer-brand">⚡ Powered by TrustX</div>
+        <div class="footer-note">Fast · Secure · Trusted UPI Payments</div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-section">
+      <h2 class="section-title">Why <span class="gradient-text">TrustX?</span></h2>
+      <p class="section-sub">The simplest way to create and share UPI payment links</p>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-icon purple">✍️</div>
+          <div class="step-num">Step 01</div>
+          <h3>Enter Details</h3>
+          <p>Fill in your UPI ID, name and optional payment amount</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-icon cyan">⚡</div>
+          <div class="step-num">Step 02</div>
+          <h3>Generate Link</h3>
+          <p>Click generate and get your unique TrustX payment link instantly</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-icon pink">📤</div>
+          <div class="step-num">Step 03</div>
+          <h3>Share Anywhere</h3>
+          <p>Share via WhatsApp, SMS, email or any messaging platform</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-icon amber">💰</div>
+          <div class="step-num">Step 04</div>
+          <h3>Get Paid!</h3>
+          <p>Receive payments directly to your UPI account instantly</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end page-wrapper -->
+
+  <script>
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const pn = urlParams.get('pn');
+    const pa = urlParams.get('pa');
+    const am = urlParams.get('am');
+
+    // Pre-fill from URL params if present
+    if (pa !== null && pa !== "") {
+      showResult(pa, pn, am);
+    }
+
+    function buildLink(pa, pn, am) {
+      var base = window.location.hostname;
+      var linkpeURL;
+      if (base.includes("localhost")) {
+        linkpeURL = `${window.location.protocol}//${window.location.hostname}:${window.location.port}/index.html`;
+      } else {
+        linkpeURL = `${window.location.protocol}//${window.location.hostname}/linkpe`;
+      }
+      linkpeURL += `?pa=${pa}&pn=${pn}&cu=INR`;
+      if (am && !isNaN(am) && am !== "") {
+        linkpeURL += `&am=${am}`;
+      }
+      return linkpeURL;
+    }
+
+    function showResult(pa, pn, am) {
+      const linkpeURL = buildLink(pa, pn, am);
+      document.getElementById("linkpeURL").value = linkpeURL;
+      document.getElementById("whatsapp").href =
+        "https://wa.me/?text=Hi%2C%20You%20can%20pay%20me%20using%20this%20TrustX%20UPI%20Payment%20Link%3A%0A%20" +
+        encodeURIComponent(linkpeURL);
+      document.getElementById("linkpediv").style.display = "block";
+      document.getElementById("linkpeform").style.display = "none";
+      document.getElementById("form-chips").style.display = "none";
+    }
+
+    function generateLink(e) {
+      e.preventDefault();
+      const pa = document.getElementById("input-upi").value.trim();
+      const pn = document.getElementById("input-name").value.trim() || pa;
+      const am = document.getElementById("input-amount").value.trim();
+
+      const btn = document.getElementById("generate-btn");
+      btn.innerHTML = "✨ Generating...";
+      btn.disabled = true;
+
+      setTimeout(() => {
+        showResult(pa, pn, am);
+        btn.innerHTML = "⚡ Generate TrustX Payment Link";
+        btn.disabled = false;
+      }, 600);
+    }
+
+    function resetForm() {
+      document.getElementById("linkpediv").style.display = "none";
+      document.getElementById("linkpeform").style.display = "block";
+      document.getElementById("form-chips").style.display = "flex";
+      document.getElementById("linkpeform").reset();
+    }
+
+    function copyUpiUrl() {
+      const el = document.getElementById("linkpeURL");
+      el.select();
+      el.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      const btn = document.getElementById("btn-copy");
+      btn.innerHTML = "✅ Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.innerHTML = "📋 Copy Link";
+        btn.classList.remove("copied");
+      }, 2500);
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
