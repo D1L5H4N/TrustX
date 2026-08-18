@@ -11,7 +11,7 @@ No app. No signup. No charges. Just share and get paid.
 [![Report Bug](https://img.shields.io/badge/🐛_Report_Bug-Issues-EF4444?style=for-the-badge)](https://github.com/D1L5H4N/TrustX/issues/new)
 [![Request Feature](https://img.shields.io/badge/✨_Request_Feature-Ideas-F59E0B?style=for-the-badge)](https://github.com/D1L5H4N/TrustX/issues/new)
 
-![TrustX Banner](img/screenshot.jpg)
+![TrustX Banner](img/trustx_preview.jpg)
 
 </div>
 
